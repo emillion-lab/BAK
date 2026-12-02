@@ -1,10 +1,59 @@
 {
-  "updated": "2026-12-01T07:37:48.721043+02:00",
+  "updated": "2026-12-02T03:39:46.784372+02:00",
   "source": "centralnaavtogara.bg",
   "window_hours": 8,
-  "count": 78,
-  "intl_count": 1,
+  "count": 52,
+  "intl_count": 3,
   "arrivals": [
+    {
+      "time": "04:15",
+      "from": "Варна",
+      "sector": "12-17",
+      "operator": "Глобал Биомет ЕООД",
+      "intl": false
+    },
+    {
+      "time": "06:15",
+      "from": "Варна",
+      "sector": "12-17",
+      "operator": "Глобал Биомет ЕООД",
+      "intl": false
+    },
+    {
+      "time": "06:40",
+      "from": "Одеса",
+      "sector": "12-17",
+      "operator": "ГУУД БУС ЕООД",
+      "intl": true
+    },
+    {
+      "time": "07:00",
+      "from": "Кишинев",
+      "sector": "12-17",
+      "operator": "САРВАЛТЕХ АВТО ДОО",
+      "intl": true
+    },
+    {
+      "time": "07:00",
+      "from": "Каварна",
+      "sector": "12-17",
+      "operator": "ЮНИОН ИВКОНИ ООД",
+      "intl": false
+    },
+    {
+      "time": "07:15",
+      "from": "Бургас",
+      "sector": "11-17",
+      "operator": "ЮНИОН ИВКОНИ ООД",
+      "intl": false
+    },
+    {
+      "time": "07:20",
+      "from": "Одеса",
+      "sector": "12-17",
+      "operator": "ИНТЕРТРАНС",
+      "intl": true
+    },
     {
       "time": "07:40",
       "from": "Берковица",
@@ -98,16 +147,16 @@
     },
     {
       "time": "09:20",
-      "from": "Момчилград",
+      "from": "Вършец",
       "sector": "12-17",
-      "operator": "ОЛМЕНА ООД",
+      "operator": "МОНТАНА АT ЕООД",
       "intl": false
     },
     {
       "time": "09:20",
-      "from": "Вършец",
+      "from": "Момчилград",
       "sector": "12-17",
-      "operator": "МОНТАНА АT ЕООД",
+      "operator": "ОЛМЕНА ООД",
       "intl": false
     },
     {
@@ -119,16 +168,16 @@
     },
     {
       "time": "09:30",
-      "from": "Бърдарски Геран",
+      "from": "Дулово",
       "sector": "12-17",
-      "operator": "ПЛАМИДАН - СЛАВИ ДРУМЕВ ЕТ",
+      "operator": "ЮНИОН ИВКОНИ ООД",
       "intl": false
     },
     {
       "time": "09:30",
-      "from": "Дулово",
+      "from": "Бърдарски Геран",
       "sector": "12-17",
-      "operator": "ЮНИОН ИВКОНИ ООД",
+      "operator": "ПЛАМИДАН - СЛАВИ ДРУМЕВ ЕТ",
       "intl": false
     },
     {
@@ -154,13 +203,6 @@
     },
     {
       "time": "09:50",
-      "from": "Хасково",
-      "sector": "ТМ",
-      "operator": "АРДА-ТУР ЕООД",
-      "intl": false
-    },
-    {
-      "time": "09:50",
       "from": "Крумовград",
       "sector": "12-17",
       "operator": "ДЕТЕЛИНА-555 ООД",
@@ -174,31 +216,17 @@
       "intl": false
     },
     {
+      "time": "09:50",
+      "from": "Хасково",
+      "sector": "ТМ",
+      "operator": "АРДА-ТУР ЕООД",
+      "intl": false
+    },
+    {
       "time": "09:55",
       "from": "Благоевград",
       "sector": "12-17",
       "operator": "СТРУМА 11 ООД",
-      "intl": false
-    },
-    {
-      "time": "10:00",
-      "from": "Плевен",
-      "sector": "12-17",
-      "operator": "ПЛАНЕТА ТРАНС ООД",
-      "intl": false
-    },
-    {
-      "time": "10:00",
-      "from": "Хаджидимово",
-      "sector": "12-17",
-      "operator": "ПОПОВ - ГМ ЕООД",
-      "intl": false
-    },
-    {
-      "time": "10:00",
-      "from": "Троян",
-      "sector": "12-17",
-      "operator": "НЕШЕВ ООД",
       "intl": false
     },
     {
@@ -210,6 +238,13 @@
     },
     {
       "time": "10:00",
+      "from": "Хаджидимово",
+      "sector": "12-17",
+      "operator": "ПОПОВ - ГМ ЕООД",
+      "intl": false
+    },
+    {
+      "time": "10:00",
       "from": "Белоградчик",
       "sector": "12-17",
       "operator": "МОНТАНА АT ЕООД",
@@ -217,9 +252,16 @@
     },
     {
       "time": "10:00",
-      "from": "Сливен",
+      "from": "Плевен",
       "sector": "12-17",
-      "operator": "ДОРИС ООД",
+      "operator": "ПЛАНЕТА ТРАНС ООД",
+      "intl": false
+    },
+    {
+      "time": "10:00",
+      "from": "Троян",
+      "sector": "12-17",
+      "operator": "НЕШЕВ ООД",
       "intl": false
     },
     {
@@ -294,16 +336,23 @@
     },
     {
       "time": "11:15",
+      "from": "Габрово",
+      "sector": "12-17",
+      "operator": "ЮНИОН ИВКОНИ ООД",
+      "intl": false
+    },
+    {
+      "time": "11:15",
       "from": "Неделино",
       "sector": "12-17",
       "operator": "БОРИСТУРИСТ ЕООД",
       "intl": false
     },
     {
-      "time": "11:15",
-      "from": "Габрово",
+      "time": "11:20",
+      "from": "Пловдив (Аг \"Юг\")",
       "sector": "12-17",
-      "operator": "ЮНИОН ИВКОНИ ООД",
+      "operator": "МЕРИТРАНС - 2002 ЕООД",
       "intl": false
     },
     {
@@ -314,241 +363,10 @@
       "intl": false
     },
     {
-      "time": "11:20",
-      "from": "Пловдив (Аг \"Юг\")",
-      "sector": "12-17",
-      "operator": "МЕРИТРАНС - 2002 ЕООД",
-      "intl": false
-    },
-    {
       "time": "11:30",
       "from": "Видин",
       "sector": "12-17",
       "operator": "АЛЕКСИЕВ-91-ВД ЕТ",
-      "intl": false
-    },
-    {
-      "time": "12:03",
-      "from": "Падина",
-      "sector": "12-17",
-      "operator": "КАРТАЛ ТУР ЕООД",
-      "intl": false
-    },
-    {
-      "time": "12:06",
-      "from": "Сандански",
-      "sector": "12-17",
-      "operator": "ИВЕЛ ТРАВЕЛ ЕООД",
-      "intl": false
-    },
-    {
-      "time": "12:10",
-      "from": "Лом",
-      "sector": "12-17",
-      "operator": "МОНТАНА АT ЕООД",
-      "intl": false
-    },
-    {
-      "time": "12:10",
-      "from": "Мадан",
-      "sector": "12-17",
-      "operator": "РЕМА ЕООД",
-      "intl": false
-    },
-    {
-      "time": "12:15",
-      "from": "Русе",
-      "sector": "12-17",
-      "operator": "ЮНИОН ИВКОНИ ООД",
-      "intl": false
-    },
-    {
-      "time": "12:30",
-      "from": "Сливен",
-      "sector": "12-17",
-      "operator": "ГЛОБУС - ЕС ООД",
-      "intl": false
-    },
-    {
-      "time": "12:40",
-      "from": "Скопие",
-      "sector": "12-17",
-      "operator": "КАЛЕЯ ООД",
-      "intl": true
-    },
-    {
-      "time": "12:50",
-      "from": "Пловдив (Аг \"Юг\")",
-      "sector": "12-17",
-      "operator": "МЕРИТРАНС - 2002 ЕООД",
-      "intl": false
-    },
-    {
-      "time": "12:51",
-      "from": "Златоград",
-      "sector": "12-17",
-      "operator": "ДИАМАНТ-СТРОЙ ЕООД",
-      "intl": false
-    },
-    {
-      "time": "12:55",
-      "from": "Хасково",
-      "sector": "ТМ",
-      "operator": "АРДА-ТУР ЕООД",
-      "intl": false
-    },
-    {
-      "time": "13:15",
-      "from": "Чипровци",
-      "sector": "12-17",
-      "operator": "ЛИОНТУРС 1991 ЕООД",
-      "intl": false
-    },
-    {
-      "time": "13:15",
-      "from": "Петрич",
-      "sector": "12-17",
-      "operator": "ЧОНА ООД",
-      "intl": false
-    },
-    {
-      "time": "13:15",
-      "from": "Бургас",
-      "sector": "11-17",
-      "operator": "ЮНИОН ИВКОНИ ООД",
-      "intl": false
-    },
-    {
-      "time": "13:20",
-      "from": "Сандански",
-      "sector": "12-17",
-      "operator": "САНДАНСКИ 3 ДЗЗД",
-      "intl": false
-    },
-    {
-      "time": "13:35",
-      "from": "Златоград",
-      "sector": "12-17",
-      "operator": "ДИАМАНТ-СТРОЙ ЕООД",
-      "intl": false
-    },
-    {
-      "time": "13:40",
-      "from": "Ахтопол",
-      "sector": "12-17",
-      "operator": "ЮНИОН ИВКОНИ ООД",
-      "intl": false
-    },
-    {
-      "time": "13:45",
-      "from": "Варна",
-      "sector": "12-17",
-      "operator": "Глобал Биомет ЕООД",
-      "intl": false
-    },
-    {
-      "time": "14:00",
-      "from": "Плевен",
-      "sector": "12-17",
-      "operator": "ПЛАНЕТА ТРАНС ООД",
-      "intl": false
-    },
-    {
-      "time": "14:00",
-      "from": "Видин",
-      "sector": "12-17",
-      "operator": "АЛЕКСИЕВ-91-ВД ЕТ",
-      "intl": false
-    },
-    {
-      "time": "14:30",
-      "from": "Смолян",
-      "sector": "12-17",
-      "operator": "РОЖЕН ЕКСПРЕС АД",
-      "intl": false
-    },
-    {
-      "time": "14:35",
-      "from": "Кърджали (Аг \"Xxi Век\")",
-      "sector": "12-17",
-      "operator": "МАРИЕТА ООД",
-      "intl": false
-    },
-    {
-      "time": "14:40",
-      "from": "Разград",
-      "sector": "12-17",
-      "operator": "ЮНИОН ИВКОНИ ООД",
-      "intl": false
-    },
-    {
-      "time": "14:43",
-      "from": "Дулово",
-      "sector": "12-17",
-      "operator": "ЮНИОН ИВКОНИ ООД",
-      "intl": false
-    },
-    {
-      "time": "14:45",
-      "from": "Пазарджик",
-      "sector": "12-17",
-      "operator": "ЮНИОН ИВКОНИ ООД",
-      "intl": false
-    },
-    {
-      "time": "14:45",
-      "from": "Благоевград",
-      "sector": "12-17",
-      "operator": "СТРУМА 11 ООД",
-      "intl": false
-    },
-    {
-      "time": "14:50",
-      "from": "Пловдив (Аг \"Юг\")",
-      "sector": "12-17",
-      "operator": "МЕРИТРАНС - 2002 ЕООД",
-      "intl": false
-    },
-    {
-      "time": "14:50",
-      "from": "Добрич",
-      "sector": "12-17",
-      "operator": "ГРУП ПЛЮС ООД",
-      "intl": false
-    },
-    {
-      "time": "15:10",
-      "from": "Петрич",
-      "sector": "12-17",
-      "operator": "ЮНИОН ИВКОНИ ООД",
-      "intl": false
-    },
-    {
-      "time": "15:15",
-      "from": "Варна",
-      "sector": "12-17",
-      "operator": "Глобал Биомет ЕООД",
-      "intl": false
-    },
-    {
-      "time": "15:25",
-      "from": "Благоевград",
-      "sector": "12-17",
-      "operator": "СТРУМА 11 ООД",
-      "intl": false
-    },
-    {
-      "time": "15:30",
-      "from": "Габрово",
-      "sector": "12-17",
-      "operator": "ОБЩИНСКИ ПЪТНИЧЕСКИ ТРАНСПОРТ",
-      "intl": false
-    },
-    {
-      "time": "15:30",
-      "from": "Ловеч",
-      "sector": "12-17",
-      "operator": "ГРАЦИЯ - Ц И А ООД",
       "intl": false
     }
   ]
