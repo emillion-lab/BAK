@@ -53,7 +53,3 @@ index 8923347..ed36e99 100644
 -    <span id="airport-badge">✈ ЗАРЕЖДА…</span>
 +    <span id="airport-badge">✈ тегля…</span>
      <div class="live-dot"></div>
-@@ -2580,2 +2580,2 @@ body.map-fullscreen
- <script src="leaflet.min.js"></script>
--<script src="app.js?v=20261213a"></script>
-+<script src="app.js?v=20261213b"></script>
