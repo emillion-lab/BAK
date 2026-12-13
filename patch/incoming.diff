@@ -1,0 +1,59 @@
+diff --git a/app.js b/app.js
+index 7905c6e..a524559 100644
+--- a/app.js
++++ b/app.js
+@@ -791,5 +791,2 @@ async function geocodeZones(){
+   if(!missing.length){applyGeoCache(cache,zMap);return;}
+-  const badge=document.getElementById('airport-badge');
+-  const orig=badge.textContent;
+-  let i=0;
+   for(const z of missing){
+@@ -801,3 +798,2 @@ async function geocodeZones(){
+     }catch(e){}
+-    badge.textContent=`📡 ${++i}/${missing.length}`;
+     await new Promise(r=>setTimeout(r,1100));
+@@ -805,3 +801,2 @@ async function geocodeZones(){
+   try{localStorage.setItem(CACHE_KEY,JSON.stringify({ts:Date.now(),coords:cache}));}catch(e){}
+-  badge.textContent=orig;
+   applyGeoCache(cache,zMap);
+@@ -1857,3 +1852,5 @@ function updateAirportBadge(){
+     if(_b && typeof flightDetails !== 'undefined' && flightDetails.length){
+-      _b.textContent = '🛰 ' + flightDetails.length + ' полета · ' + (window.__flightSource || 'ЗАРЕДЕН');
++      var cached = !!window.__flightsCached;
++      _b.textContent = '✈ ' + flightDetails.length + ' · ' + (cached ? 'кеш' : new Date().toLocaleTimeString('bg',{hour:'2-digit',minute:'2-digit'}).slice(0,5));
++      _b.style.color = cached ? '#f59e0b' : '';
+       _b.classList.add('ready');
+@@ -1864,4 +1861,4 @@ function updateAirportBadge(){
+   if(airportStatus==='live')        {b.textContent='✈ LIVE';     b.style.color='#22c55e';}
+-  else if(airportStatus==='fallback'){b.textContent='✈ ПРОГНОЗА';b.style.color='#f59e0b';}
+-  else                              {b.textContent='✈ ОФЛАЙН';  b.style.color='#ef4444';}
++  else if(airportStatus==='fallback'){b.textContent='✈ прогноза';b.style.color='#f59e0b';}
++  else                              {b.textContent='✈ няма данни';  b.style.color='#ef4444';}
+ }
+@@ -1961,3 +1958,3 @@ function loadFlights(){
+   var LIVE = 'https://mvr-proxy.mihov-emil.workers.dev/flights/SOF';
+-  fetch(LIVE, { cache:'no-store' })
++  fetch(LIVE, { cache:'no-store', signal: AbortSignal.timeout ? AbortSignal.timeout(12000) : undefined })
+     .then(function(r){ if(!r.ok) throw 0; return r.json(); })
+@@ -1967,2 +1964,3 @@ function loadFlights(){
+       if(!live.arrivals.some(function(a){ var ts=new Date(String(a.revised||a.scheduled||'').replace(' ','T')).getTime(); return isFinite(ts) && ts > Date.now()-60*60000; })) throw 0;
++      window.__flightsCached = false;
+       // привеждаме към формата, който приложението вече разбира
+@@ -2005,3 +2003,3 @@ function loadFlights(){
+     .catch(function(){
+-      window.__flightSource = 'кеш';
++      window.__flightsCached = true;
+       loadFlightsFromCache();
+diff --git a/index.html b/index.html
+index 8923347..ed36e99 100644
+--- a/index.html
++++ b/index.html
+@@ -2442,3 +2442,3 @@ body.map-fullscreen
+   <div class="hdr-right">
+-    <span id="airport-badge">✈ ЗАРЕЖДА…</span>
++    <span id="airport-badge">✈ тегля…</span>
+     <div class="live-dot"></div>
+@@ -2580,3 +2580,3 @@ body.map-fullscreen
+ <script src="leaflet.min.js"></script>
+-<script src="app.js?v=20261213a"></script>
++<script src="app.js?v=20261213b"></script>
