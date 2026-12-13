@@ -1200,9 +1200,13 @@ function openExternal(url){
 window.openExternal = openExternal;
 
 
+// Час и отместване за София (лятно/зимно), вместо твърдо UTC+3
+function sofH(d){ return +new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Sofia',hour:'2-digit',hourCycle:'h23'}).format(d); }
+function sofOffMs(ts){ var d=new Date(ts); return ((sofH(d)-d.getUTCHours()+24)%24)*3600000; }
+
 function showAirportSchedule() {
   const now = new Date();
-  const nowMin = ((now.getUTCHours()+3)%24)*60 + now.getUTCMinutes();
+  const nowMin = sofH(now)*60 + now.getUTCMinutes();
 
   const fmt = (h,m) => String(h).padStart(2,'0')+':'+String(m).padStart(2,'0');
   const flag = f => f.nonSchengen ? '🛂' : '🇪🇺';
@@ -1299,9 +1303,9 @@ function showAirportSchedule() {
   {
     const grp = shownList;
     let lastHour = -1, lastDay = null;
-    const _today = Math.floor((Date.now()+3*3600000)/86400000);
+    const _today = Math.floor((Date.now()+sofOffMs(Date.now()))/86400000);
     grp.forEach(f=>{
-      const _day = Math.floor((f.exitFromTs+3*3600000)/86400000);
+      const _day = Math.floor((f.exitFromTs+sofOffMs(f.exitFromTs))/86400000);
       if(_day !== lastDay){
         if(lastDay !== null || _day !== _today){
           const _lbl = _day===_today ? 'ДНЕС' : _day===_today+1 ? 'УТРЕ' : new Date(f.exitFromTs).toLocaleDateString('bg',{day:'numeric',month:'short'});
@@ -1800,7 +1804,7 @@ function buildTicker(){
 
   if(!out.length){                                // никога празна
     try{
-      const sc = computeScores(new Date().getHours());
+      const sc = computeScores(new Date().getHours()).scores;
       out = Object.entries(sc).sort((a,b)=>b[1]-a[1]).slice(0,5).map(p=>{
         const z = ZONES.find(x=>x.id===p[0]);
         return `${z&&z.icon?z.icon+' ':''}${z?z.name.split('(')[0].trim():p[0]} (${p[1].toFixed(1)})`;
@@ -2042,12 +2046,12 @@ function processFlights(data){
         const exitLast  = nonSchengen ? 35 : 20;
         const tFirst = new Date(t.getTime() + exitFirst*60000);
         const tLast  = new Date(t.getTime() + exitLast*60000);
-        const hFirst = (tFirst.getUTCHours()+3)%24;
-        const hLast  = (tLast.getUTCHours()+3)%24;
+        const hFirst = sofH(tFirst);
+        const hLast  = sofH(tLast);
         const mFirst = tFirst.getUTCMinutes();
         const mLast  = tLast.getUTCMinutes();
         // Spread passengers across exit window (3 slots: start, mid, end)
-        const hMid = (new Date(t.getTime()+(exitFirst+exitLast)/2*60000).getUTCHours()+3)%24;
+        const hMid = sofH(new Date(t.getTime()+(exitFirst+exitLast)/2*60000));
         flightHours[hFirst] = (flightHours[hFirst]||0) + 0.3;
         flightHours[hMid]   = (flightHours[hMid]||0)   + 0.5;
         flightHours[hLast]  = (flightHours[hLast]||0)  + 0.2;
@@ -2059,11 +2063,11 @@ function processFlights(data){
           fn, depAirport, nonSchengen:!!nonSchengen,
           delay: f._delay || 0, statusRaw: f._statusRaw || '',
           src: f._src || 'live', termGuess: !!f._termGuess, radarFn: f._radarFn || '', landTs: t.getTime(),
-          schedH: (function(){ try{ var s=new Date(f.arrival.scheduled); return (s.getUTCHours()+3)%24; }catch(e){ return 0; } })(),
+          schedH: (function(){ try{ var s=new Date(f.arrival.scheduled); return sofH(s); }catch(e){ return 0; } })(),
           schedM: (function(){ try{ return new Date(f.arrival.scheduled).getUTCMinutes(); }catch(e){ return 0; } })(),
           term: (f.arrival && f.arrival.terminal) ? String(f.arrival.terminal) : '?',
           exitFromTs: tFirst.getTime(), exitToTs: tLast.getTime(),
-          landH:(t.getUTCHours()+3)%24, landM:t.getUTCMinutes(),
+          landH:sofH(t), landM:t.getUTCMinutes(),
           exitFromH:hFirst, exitFromM:mFirst,
           exitToH:hLast,   exitToM:mLast
         });
@@ -2632,8 +2636,10 @@ function toggleMapView(){
   }
   ready(function(){
     fetch('events.json?v='+Date.now()).then(function(r){return r.json()}).then(function(d){
-      var today=new Date().toISOString().slice(0,10);
-      if(d.date!==today || !d.events || !d.events.length) return;
+      var today=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Sofia'}).format(new Date());
+      var list=(d.days&&d.days[today]) || (d.date===today ? d.events : null);
+      if(!list || !list.length) return;
+      d.events=list;
       var layer=L.layerGroup();
       d.events.forEach(function(e){
         var mk=L.marker([e.lat,e.lng],{icon:L.divIcon({className:'',html:'<div style="font-size:22px;filter:drop-shadow(0 1px 2px rgba(0,0,0,.6))">🎭</div>',iconSize:[24,24],iconAnchor:[12,12]})});
@@ -2671,7 +2677,7 @@ function toggleMapView(){
       var now=Date.now(), DUR=150*60000, POST=45*60000, PRE=2*3600000;
       var todayEnd=new Date(); todayEnd.setHours(23,59,59,999);
       var evs=d.events.map(function(e){
-        var s=new Date(e.start).getTime();
+        var s=new Date(String(e.start).replace(/\+03:00$/,'')).getTime();
         return {n:e.name,v:e.venue,lat:e.lat,lon:e.lon,cap:e.cap||600,s:s,e:s+DUR,src:e.src};
       }).filter(function(e){
         // пазим всичко предстоящо — панелът решава кое да покаже,
@@ -2829,7 +2835,7 @@ function toggleMapView(){
     var t=d.hourly.time,p=d.hourly.precipitation,pp=d.hourly.precipitation_probability;
     var now=Date.now(), idxNow=-1;
     for(var i=0;i<t.length;i++){
-      var ts=new Date(t[i]+':00+03:00').getTime();
+      var ts=new Date(t[i]+':00').getTime();
       if(ts<=now&&now<ts+3600000){ idxNow=i; break; }
     }
     var chip=document.createElement('div');
@@ -2838,13 +2844,13 @@ function toggleMapView(){
     var rainingNow = idxNow>=0 && p[idxNow]>=0.15;
     if(rainingNow){
       var j=idxNow; while(j<t.length&&p[j]>=0.15) j++;
-      var stop=new Date(new Date(t[Math.min(j,t.length-1)]+':00+03:00').getTime());
+      var stop=new Date(new Date(t[Math.min(j,t.length-1)]+':00').getTime());
       chip.textContent='🌧️ Вали · спира ~'+hm(stop);
       chip.style.background='#0f2a3af0'; chip.style.color='#7dd3fc'; chip.style.border='1px solid #0ea5e9';
     } else {
       var hit=null;
       for(var i=Math.max(idxNow,0);i<t.length;i++){
-        var ts=new Date(t[i]+':00+03:00').getTime();
+        var ts=new Date(t[i]+':00').getTime();
         if(ts>now+12*3600000) break;
         if(ts>now&&((pp[i]>=50&&p[i]>=0.1)||p[i]>=0.4)){ hit=ts; break; }
       }
@@ -3279,7 +3285,7 @@ function toggleMapView(){
       var t=d.hourly.time, p=d.hourly.precipitation, pp=d.hourly.precipitation_probability;
       var now=Date.now(); W.rainSoon=null;
       for(var i=0;i<t.length;i++){
-        var ts=new Date(t[i]+':00+03:00').getTime();
+        var ts=new Date(t[i]+':00').getTime();
         if(ts<=now) continue;
         if(ts>now+3*3600000) break;
         if((pp[i]>=55 && p[i]>=0.1) || p[i]>=0.4){ W.rainSoon=ts; break; }
