@@ -1,7 +1,7 @@
 name: events
 on:
   schedule:
-    - cron: '0 4 * * *'   # всяка сутрин 07:00 София
+    - cron: '23 1,9 * * *'   # два пъти дневно; GitHub често закъснява с часове
   workflow_dispatch:
   push:
     paths:
@@ -16,15 +16,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Scrape today's Sofia theatre program
+      - name: Scrape Sofia theatre program (7 days)
         run: |
           python3 - <<'PYEOF'
           import urllib.request, re, json, datetime, html as H
-          today = datetime.date.today()
-          url = f'https://theatre.art.bg/calendar.php?date={today}&city=20'
-          req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0'})
-          raw = urllib.request.urlopen(req, timeout=40).read()
-          page = H.unescape(raw.decode('windows-1251', errors='replace'))
+          from zoneinfo import ZoneInfo
 
           VENUES = {
             'НАРОДЕН ТЕАТЪР': (42.6946, 23.3247),
@@ -45,57 +41,68 @@ jobs:
           }
           DUR = 110   # типична пиеса ~1:50
           EARLY = 12  # цел за пристигане: 12 мин преди края
+          fmt = lambda x: f'{(x//60)%24:02d}:{x%60:02d}'
 
-          text = re.sub(r'<[^>]+>', '|', page)
-          text = re.sub(r'\|+', '|', text)
-          up = text.upper()
-          events, seen = [], set()
-          for m in re.finditer(r'(\d{1,2})[.:](\d{2})\s*час', text, re.I):
-              h, mi = int(m.group(1)), int(m.group(2))
-              lo, hi = max(0, m.start()-300), m.end()+300
-              ctx_up = up[lo:hi]
-              venue, coords = None, None
-              for k, c in VENUES.items():
-                  if k in ctx_up:
-                      venue, coords = k.title(), c
-                      break
-              if not venue:
-                  continue
-              before = text[lo:m.start()]
-              parts = [p.strip() for p in before.split('|') if 3 < len(p.strip()) < 80 and 'час' not in p]
-              parts = [p for p in parts if not re.match(r'^[\d\s.:]+$', p)]
-              title = parts[-1].strip() if parts else '?'
-              key = (title.upper(), h, mi)
-              if key in seen:
-                  continue
-              seen.add(key)
-              start = h*60+mi
-              end = start + DUR
-              tgt = end - EARLY
-              fmt = lambda x: f'{(x//60)%24:02d}:{x%60:02d}'
-              events.append({
-                  't': title[:60].title() if title.isupper() else title[:60],
-                  'v': venue,
-                  'lat': coords[0], 'lng': coords[1],
-                  'start': fmt(start), 'end': fmt(end), 'target': fmt(tgt),
-              })
+          def scrape(day):
+              url = f'https://theatre.art.bg/calendar.php?date={day}&city=20'
+              req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0'})
+              raw = urllib.request.urlopen(req, timeout=40).read()
+              page = H.unescape(raw.decode('windows-1251', errors='replace'))
+              text = re.sub(r'<[^>]+>', '|', page)
+              text = re.sub(r'\|+', '|', text)
+              up = text.upper()
+              events, seen = [], set()
+              for m in re.finditer(r'(\d{1,2})[.:](\d{2})\s*час', text, re.I):
+                  h, mi = int(m.group(1)), int(m.group(2))
+                  lo, hi = max(0, m.start()-300), m.end()+300
+                  ctx_up = up[lo:hi]
+                  venue, coords = None, None
+                  for k, c in VENUES.items():
+                      if k in ctx_up:
+                          venue, coords = k.title(), c
+                          break
+                  if not venue:
+                      continue
+                  before = text[lo:m.start()]
+                  parts = [p.strip() for p in before.split('|') if 3 < len(p.strip()) < 80 and 'час' not in p]
+                  parts = [p for p in parts if not re.match(r'^[\d\s.:]+$', p)]
+                  title = parts[-1].strip() if parts else '?'
+                  key = (title.upper(), h, mi)
+                  if key in seen:
+                      continue
+                  seen.add(key)
+                  start = h*60+mi
+                  end = start + DUR
+                  events.append({
+                      't': title[:60].title() if title.isupper() else title[:60],
+                      'v': venue,
+                      'lat': coords[0], 'lng': coords[1],
+                      'start': fmt(start), 'end': fmt(end), 'target': fmt(end - EARLY),
+                  })
+              return events
 
-          out = {'date': str(today), 'updated': datetime.datetime.now().isoformat(),
-                 'count': len(events), 'events': events}
-          json.dump(out, open('events.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
-
-          rep = [f'{today}: {len(events)} събития']
-          for e in events:
-              rep.append(f"  {e['start']} {e['t']} @ {e['v']} → край ~{e['end']}, цел {e['target']}")
-          if not events:
-              i = text.find('час')
-              rep.append('RAW SAMPLE: ' + repr(text[max(0,i-300):i+120])[:500])
-          open('events-report.txt', 'w', encoding='utf-8').write('\n'.join(rep) + '\n')
+          today = datetime.datetime.now(ZoneInfo('Europe/Sofia')).date()
+          days, rep = {}, []
+          for i in range(7):
+              day = today + datetime.timedelta(days=i)
+              try:
+                  days[str(day)] = scrape(day)
+                  rep.append(f'{day}: {len(days[str(day)])} събития')
+              except Exception as e:
+                  rep.append(f'{day}: ГРЕШКА {e!r}'[:120])
           print('\n'.join(rep))
+          open('events-report.txt', 'w', encoding='utf-8').write('\n'.join(rep) + '\n')
+          if not any(days.values()):
+              raise SystemExit('0 събития за всички дни — пазя стария events.json')
+
+          first = days.get(str(today), [])
+          out = {'date': str(today), 'updated': datetime.datetime.now(ZoneInfo('Europe/Sofia')).isoformat(),
+                 'count': len(first), 'events': first, 'days': days}
+          json.dump(out, open('events.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
           PYEOF
 
       - name: Commit
         run: |
           git config user.name events-bot; git config user.email events-bot@bak
           git add events.json events-report.txt
-          git diff --cached --quiet || (git commit -m "events: daily theatre program" && git push)
+          git diff --cached --quiet || (git commit -m "events: theatre program 7 days" && git pull --rebase && git push)
