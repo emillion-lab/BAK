@@ -1,0 +1,9 @@
+diff --git a/bak-ui.js b/bak-ui.js
+index d592319..27f9317 100644
+--- a/bak-ui.js
++++ b/bak-ui.js
+@@ -34,3 +34,3 @@
+       '.header .bak-logo:active{transform:scale(.92)}' +
+-      '#bak-toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 70px);transform:translate(-50%,-16px);z-index:99990;' +
++      '#bak-toast{position:fixed;bottom:auto!important;left:50%;top:calc(env(safe-area-inset-top,0px) + 70px);transform:translate(-50%,-16px);z-index:99990;' +
+       'background:rgba(24,28,32,.72);color:#eef0ee;border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);' +
