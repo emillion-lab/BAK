@@ -789,9 +789,6 @@ async function geocodeZones(){
   const zMap={}; ZONES.forEach(z=>{zMap[z.id]=z;});
   const missing=ZONES.filter(z=>!cache[z.id]&&NOMINATIM_QUERIES[z.id]);
   if(!missing.length){applyGeoCache(cache,zMap);return;}
-  const badge=document.getElementById('airport-badge');
-  const orig=badge.textContent;
-  let i=0;
   for(const z of missing){
     try{
       const r=await fetch(`https://nominatim.openstreetmap.org/search?format=json&limit=1&q=${encodeURIComponent(NOMINATIM_QUERIES[z.id])}`,
@@ -799,11 +796,9 @@ async function geocodeZones(){
       const d=await r.json();
       if(d&&d[0]) cache[z.id]={lat:parseFloat(d[0].lat),lng:parseFloat(d[0].lon)};
     }catch(e){}
-    badge.textContent=`📡 ${++i}/${missing.length}`;
     await new Promise(r=>setTimeout(r,1100));
   }
   try{localStorage.setItem(CACHE_KEY,JSON.stringify({ts:Date.now(),coords:cache}));}catch(e){}
-  badge.textContent=orig;
   applyGeoCache(cache,zMap);
 }
 
@@ -1855,15 +1850,17 @@ function updateAirportBadge(){
   try{
     var _b = document.getElementById('airport-badge');
     if(_b && typeof flightDetails !== 'undefined' && flightDetails.length){
-      _b.textContent = '🛰 ' + flightDetails.length + ' полета · ' + (window.__flightSource || 'ЗАРЕДЕН');
+      var cached = !!window.__flightsCached;
+      _b.textContent = '✈ ' + flightDetails.length + ' · ' + (cached ? 'кеш' : new Date().toLocaleTimeString('bg',{hour:'2-digit',minute:'2-digit'}).slice(0,5));
+      _b.style.color = cached ? '#f59e0b' : '';
       _b.classList.add('ready');
       return;
     }
   }catch(e){}
   const b=document.getElementById('airport-badge');
   if(airportStatus==='live')        {b.textContent='✈ LIVE';     b.style.color='#22c55e';}
-  else if(airportStatus==='fallback'){b.textContent='✈ ПРОГНОЗА';b.style.color='#f59e0b';}
-  else                              {b.textContent='✈ ОФЛАЙН';  b.style.color='#ef4444';}
+  else if(airportStatus==='fallback'){b.textContent='✈ прогноза';b.style.color='#f59e0b';}
+  else                              {b.textContent='✈ няма данни';  b.style.color='#ef4444';}
 }
 
 window.__fixCity = (function(){
@@ -1959,12 +1956,13 @@ function loadFlights(){
   // ЖИВО от Worker-а (кеш 15 мин), а качденият файл е само резерва.
   // Разписаните задачи в GitHub се бавят до 2 часа и данните остаряваха.
   var LIVE = 'https://mvr-proxy.mihov-emil.workers.dev/flights/SOF';
-  fetch(LIVE, { cache:'no-store' })
+  fetch(LIVE, { cache:'no-store', signal: AbortSignal.timeout ? AbortSignal.timeout(12000) : undefined })
     .then(function(r){ if(!r.ok) throw 0; return r.json(); })
     .then(function(live){
       if(!live || !live.arrivals || !live.arrivals.length) throw 0;
       // жив отговор без нито едно скорошно/бъдещо кацане е безполезен → кешът
       if(!live.arrivals.some(function(a){ var ts=new Date(String(a.revised||a.scheduled||'').replace(' ','T')).getTime(); return isFinite(ts) && ts > Date.now()-60*60000; })) throw 0;
+      window.__flightsCached = false;
       // привеждаме към формата, който приложението вече разбира
       var data = { data: live.arrivals.map(function(a){
         var sch = (a.scheduled || '').replace(' ', 'T');
@@ -2003,7 +2001,7 @@ function loadFlights(){
         });
     })
     .catch(function(){
-      window.__flightSource = 'кеш';
+      window.__flightsCached = true;
       loadFlightsFromCache();
     });
 }
