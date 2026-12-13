@@ -1,0 +1,24 @@
+name: patch-winter
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/patch-winter.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Patch
+        run: |
+          python3 scripts/patch_winter.py
+          node --check app.js
+      - name: Commit
+        run: |
+          git config user.name patch-bot; git config user.email patch@bak
+          git add app.js index.html
+          git diff --cached --quiet || (git commit -m "fix: лента, зимно часово време, театри" && git pull --rebase && git push)
