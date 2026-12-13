@@ -32,7 +32,7 @@
       '.header .hdr-right{flex:none}' +
       '.header .bak-logo{cursor:pointer;border-radius:5px;transition:transform .18s cubic-bezier(.3,1.5,.5,1)}' +
       '.header .bak-logo:active{transform:scale(.92)}' +
-      '#bak-toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 70px);transform:translate(-50%,-16px);z-index:99990;' +
+      '#bak-toast{position:fixed;bottom:auto!important;left:50%;top:calc(env(safe-area-inset-top,0px) + 70px);transform:translate(-50%,-16px);z-index:99990;' +
       'background:rgba(24,28,32,.72);color:#eef0ee;border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);' +
       'padding:11px 16px;border-radius:14px;font:500 15px -apple-system,BlinkMacSystemFont,Roboto,sans-serif;opacity:0;pointer-events:none;' +
       'transition:all .4s cubic-bezier(.3,1.5,.5,1);white-space:nowrap}' +
