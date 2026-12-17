@@ -1,175 +1,55 @@
 {
-  "updated": "2026-12-17T19:02:26.205888+03:00",
+  "updated": "2026-12-17T23:30:39.492679+03:00",
   "source": "live.bdz.bg",
   "station": "София Централна",
-  "count": 21,
-  "far_count": 9,
+  "count": 6,
+  "far_count": 3,
   "arrivals": [
     {
-      "time": "17:59",
-      "from": "Искър",
-      "train": "КПВ 10272",
-      "delay": 12,
-      "tier": "near",
-      "weight": 0.35
-    },
-    {
-      "time": "18:00",
-      "from": "Волуяк",
-      "train": "КПВ 10209",
-      "delay": 15,
-      "tier": "mid",
-      "weight": 0.5
-    },
-    {
-      "time": "18:10",
-      "from": "Бургас",
-      "train": "БВ 2632",
-      "delay": 87,
-      "tier": "far",
-      "weight": 1.0
-    },
-    {
-      "time": "18:15",
-      "from": "Петрич",
-      "train": "БВ 5614",
-      "delay": 0,
-      "tier": "far",
-      "weight": 1.0
-    },
-    {
-      "time": "18:42",
-      "from": "Видин",
-      "train": "БВ 7623",
-      "delay": 79,
-      "tier": "far",
-      "weight": 1.0
-    },
-    {
-      "time": "18:55",
-      "from": "София Север",
-      "train": "КПВ 20242",
-      "delay": 30,
-      "tier": "mid",
-      "weight": 0.5
-    },
-    {
-      "time": "18:57",
-      "from": "Радомир",
-      "train": "КПВ 50210",
-      "delay": 0,
-      "tier": "mid",
-      "weight": 0.5
-    },
-    {
-      "time": "19:46",
-      "from": "Лакатник",
-      "train": "КПВ 20226",
-      "delay": 35,
-      "tier": "near",
-      "weight": 0.35
-    },
-    {
-      "time": "19:50",
-      "from": "Подуяне Пътническа",
-      "train": "КПВ 10274",
-      "delay": 0,
-      "tier": "mid",
-      "weight": 0.5
-    },
-    {
-      "time": "20:08",
-      "from": "Дупница",
-      "train": "КПВ 50232",
-      "delay": 0,
-      "tier": "mid",
-      "weight": 0.5
-    },
-    {
-      "time": "20:22",
-      "from": "Разменна",
-      "train": "КПВ 60280",
-      "delay": 54,
-      "tier": "mid",
-      "weight": 0.5
-    },
-    {
-      "time": "21:14",
-      "from": "Драгоман",
-      "train": "КПВ 10211",
-      "delay": 0,
-      "tier": "mid",
-      "weight": 0.5
-    },
-    {
-      "time": "21:22",
-      "from": "Кюстендил",
-      "train": "БВ 6622",
-      "delay": 0,
-      "tier": "far",
-      "weight": 0.85
-    },
-    {
-      "time": "21:26",
-      "from": "Свиленград",
-      "train": "БВ 1614",
-      "delay": 0,
-      "tier": "far",
-      "weight": 0.85
-    },
-    {
-      "time": "21:31",
-      "from": "Русе",
-      "train": "МБВ 463",
-      "delay": 54,
-      "tier": "far",
-      "weight": 1.0
-    },
-    {
-      "time": "22:16",
-      "from": "Искър",
-      "train": "КПВ 10278",
-      "delay": 15,
-      "tier": "near",
-      "weight": 0.35
-    },
-    {
-      "time": "22:17",
-      "from": "Петрич",
-      "train": "БВ 5616",
-      "delay": 0,
-      "tier": "far",
-      "weight": 1.0
-    },
-    {
-      "time": "22:21",
+      "time": "22:24",
       "from": "София Север",
       "train": "КПВ 20244",
-      "delay": 46,
+      "delay": 49,
       "tier": "mid",
       "weight": 0.5
     },
     {
-      "time": "22:25",
-      "from": "Драгоман",
-      "train": "КПВ 10213",
-      "delay": 22,
-      "tier": "mid",
-      "weight": 0.5
+      "time": "22:32",
+      "from": "Искър",
+      "train": "КПВ 10278",
+      "delay": 31,
+      "tier": "near",
+      "weight": 0.35
     },
     {
-      "time": "23:19",
+      "time": "22:44",
       "from": "Видин",
       "train": "БВ 7625",
-      "delay": 128,
+      "delay": 93,
       "tier": "far",
       "weight": 1.0
     },
     {
-      "time": "23:31",
+      "time": "23:36",
+      "from": "Варна",
+      "train": "ЕВ 204",
+      "delay": 86,
+      "tier": "far",
+      "weight": 1.0
+    },
+    {
+      "time": "23:37",
+      "from": "Драгоман",
+      "train": "КПВ 10213",
+      "delay": 72,
+      "tier": "mid",
+      "weight": 0.5
+    },
+    {
+      "time": "23:45",
       "from": "Варна",
       "train": "ЕВ 304",
-      "delay": 22,
+      "delay": 36,
       "tier": "far",
       "weight": 1.0
     }
