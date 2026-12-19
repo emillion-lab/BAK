@@ -1,87 +1,39 @@
 {
-  "updated": "2026-12-19T22:03:55.800702+03:00",
+  "updated": "2026-12-20T01:01:08.010894+03:00",
   "source": "live.bdz.bg",
   "station": "София Централна",
-  "count": 10,
-  "far_count": 6,
+  "count": 4,
+  "far_count": 2,
   "arrivals": [
     {
-      "time": "21:30",
-      "from": "Кюстендил",
-      "train": "БВ 6622",
-      "delay": 8,
-      "tier": "far",
-      "weight": 0.85
-    },
-    {
-      "time": "21:32",
-      "from": "Драгоман",
-      "train": "КПВ 10211",
-      "delay": 18,
-      "tier": "mid",
-      "weight": 0.5
-    },
-    {
-      "time": "21:35",
-      "from": "София Север",
-      "train": "КПВ 20244",
-      "delay": 0,
-      "tier": "mid",
-      "weight": 0.5
-    },
-    {
-      "time": "21:51",
-      "from": "Свиленград",
-      "train": "БВ 1614",
-      "delay": 25,
-      "tier": "far",
-      "weight": 0.85
-    },
-    {
-      "time": "22:13",
-      "from": "Видин",
-      "train": "БВ 7625",
-      "delay": 62,
+      "time": "00:02",
+      "from": "Варна",
+      "train": "ЕВ 304",
+      "delay": 53,
       "tier": "far",
       "weight": 1.0
     },
     {
-      "time": "22:17",
-      "from": "Петрич",
-      "train": "БВ 5616",
+      "time": "05:05",
+      "from": "Перник",
+      "train": "КПВ 50200",
       "delay": 0,
-      "tier": "far",
-      "weight": 1.0
-    },
-    {
-      "time": "22:25",
-      "from": "Драгоман",
-      "train": "КПВ 10213",
-      "delay": 33,
-      "tier": "mid",
-      "weight": 0.5
-    },
-    {
-      "time": "22:27",
-      "from": "Искър",
-      "train": "КПВ 10278",
-      "delay": 26,
       "tier": "near",
       "weight": 0.35
     },
     {
-      "time": "22:30",
-      "from": "Варна",
-      "train": "ЕВ 204",
-      "delay": 20,
-      "tier": "far",
-      "weight": 1.0
+      "time": "05:20",
+      "from": "Мездра",
+      "train": "КПВ 20200",
+      "delay": 0,
+      "tier": "mid",
+      "weight": 0.5
     },
     {
-      "time": "23:42",
+      "time": "05:46",
       "from": "Варна",
-      "train": "ЕВ 304",
-      "delay": 33,
+      "train": "БВ 2626",
+      "delay": 53,
       "tier": "far",
       "weight": 1.0
     }
