@@ -1,8 +1,8 @@
 {
-  "updated": "2026-12-19T21:14:27.399135+02:00",
+  "updated": "2026-12-20T00:27:39.880923+02:00",
   "source": "centralnaavtogara.bg",
   "window_hours": 8,
-  "count": 9,
+  "count": 12,
   "intl_count": 1,
   "arrivals": [
     {
@@ -27,46 +27,67 @@
       "intl": false
     },
     {
-      "time": "21:20",
-      "from": "Пловдив",
-      "sector": "12-17",
-      "operator": "КАРАТ-С АД",
-      "intl": false
-    },
-    {
-      "time": "21:35",
-      "from": "Русе",
-      "sector": "12-17",
-      "operator": "ЮНИОН ИВКОНИ ООД",
-      "intl": false
-    },
-    {
-      "time": "22:20",
-      "from": "Пловдив",
-      "sector": "12-17",
-      "operator": "КАРАТ-С АД",
-      "intl": false
-    },
-    {
-      "time": "22:45",
+      "time": "06:15",
       "from": "Варна",
       "sector": "12-17",
       "operator": "Глобал Биомет ЕООД",
       "intl": false
     },
     {
-      "time": "23:05",
-      "from": "Слънчев Бряг",
+      "time": "07:00",
+      "from": "Каварна",
       "sector": "12-17",
       "operator": "ЮНИОН ИВКОНИ ООД",
       "intl": false
     },
     {
-      "time": "23:40",
-      "from": "Скопие",
+      "time": "07:15",
+      "from": "Бургас",
+      "sector": "11-17",
+      "operator": "ЮНИОН ИВКОНИ ООД",
+      "intl": false
+    },
+    {
+      "time": "07:20",
+      "from": "Одеса",
       "sector": "12-17",
-      "operator": "КАЛЕЯ ООД",
+      "operator": "ИНТЕРТРАНС",
       "intl": true
+    },
+    {
+      "time": "08:00",
+      "from": "Свети Влас",
+      "sector": "12-17",
+      "operator": "ЮНИОН ИВКОНИ ООД",
+      "intl": false
+    },
+    {
+      "time": "08:05",
+      "from": "Гоце Делчев",
+      "sector": "12-17",
+      "operator": "КАР-ТРАНС ГД ООД",
+      "intl": false
+    },
+    {
+      "time": "08:10",
+      "from": "Добрич",
+      "sector": "12-17",
+      "operator": "ГРУП ПЛЮС ООД",
+      "intl": false
+    },
+    {
+      "time": "08:15",
+      "from": "Благоевград",
+      "sector": "12-17",
+      "operator": "СТРУМА 11 ООД",
+      "intl": false
+    },
+    {
+      "time": "08:20",
+      "from": "Драгана",
+      "sector": "12-17",
+      "operator": "КАЛИНКА ГЕНОВСКА - 69 ЕТ",
+      "intl": false
     }
   ]
 }
