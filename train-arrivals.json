@@ -1,89 +1,177 @@
 {
-  "updated": "2027-01-01T02:29:15.611028+03:00",
+  "updated": "2027-01-01T13:54:55.810745+03:00",
   "source": "live.bdz.bg",
   "station": "София Централна",
-  "count": 10,
-  "far_count": 2,
+  "count": 21,
+  "far_count": 8,
   "arrivals": [
     {
-      "time": "05:05",
-      "from": "Перник",
-      "train": "КПВ 50200",
-      "delay": 0,
-      "tier": "near",
-      "weight": 0.35
-    },
-    {
-      "time": "05:20",
-      "from": "Мездра",
-      "train": "КПВ 20200",
-      "delay": 0,
-      "tier": "mid",
-      "weight": 0.5
-    },
-    {
-      "time": "05:46",
-      "from": "Варна",
-      "train": "БВ 2626",
-      "delay": 0,
+      "time": "12:49",
+      "from": "Петрич",
+      "train": "ЕВ 502",
+      "delay": 1,
       "tier": "far",
       "weight": 1.0
     },
     {
-      "time": "06:02",
-      "from": "Перник",
-      "train": "КПВ 50202",
-      "delay": 0,
-      "tier": "near",
-      "weight": 0.35
-    },
-    {
-      "time": "06:33",
-      "from": "Лакатник",
-      "train": "КПВ 20220",
-      "delay": 0,
-      "tier": "near",
-      "weight": 0.35
-    },
-    {
-      "time": "06:44",
-      "from": "Дупница",
-      "train": "КПВ 50230",
-      "delay": 0,
-      "tier": "mid",
-      "weight": 0.5
-    },
-    {
-      "time": "06:48",
+      "time": "12:50",
       "from": "Драгоман",
-      "train": "КПВ 10201",
-      "delay": 5,
+      "train": "КПВ 10207",
+      "delay": 0,
       "tier": "mid",
       "weight": 0.5
     },
     {
-      "time": "06:54",
+      "time": "13:13",
+      "from": "Подуяне Пътническа",
+      "train": "КПВ 10264",
+      "delay": 21,
+      "tier": "mid",
+      "weight": 0.5
+    },
+    {
+      "time": "13:20",
+      "from": "София Север",
+      "train": "КПВ 20284",
+      "delay": 0,
+      "tier": "mid",
+      "weight": 0.5
+    },
+    {
+      "time": "13:41",
+      "from": "Подуяне Пътническа",
+      "train": "КПВ 10266",
+      "delay": 14,
+      "tier": "mid",
+      "weight": 0.5
+    },
+    {
+      "time": "14:10",
+      "from": "Перник",
+      "train": "КПВ 50280",
+      "delay": 15,
+      "tier": "near",
+      "weight": 0.35
+    },
+    {
+      "time": "14:38",
       "from": "Бургас",
-      "train": "БВ 8626",
-      "delay": 5,
+      "train": "ЕВ 802",
+      "delay": 15,
       "tier": "far",
       "weight": 1.0
     },
     {
-      "time": "07:16",
-      "from": "Мездра",
-      "train": "КПВ 20202",
+      "time": "14:58",
+      "from": "Петрич",
+      "train": "БВ 5612",
+      "delay": 0,
+      "tier": "far",
+      "weight": 1.0
+    },
+    {
+      "time": "14:58",
+      "from": "Лакатник",
+      "train": "КПВ 20224",
+      "delay": 0,
+      "tier": "near",
+      "weight": 0.35
+    },
+    {
+      "time": "15:25",
+      "from": "Драгоман",
+      "train": "КПВ 10215",
       "delay": 0,
       "tier": "mid",
       "weight": 0.5
     },
     {
-      "time": "07:25",
-      "from": "Перник",
-      "train": "КПВ 50204",
+      "time": "15:25",
+      "from": "София Север",
+      "train": "КПВ 20282",
+      "delay": 18,
+      "tier": "mid",
+      "weight": 0.5
+    },
+    {
+      "time": "16:17",
+      "from": "Враца",
+      "train": "ПВ 20104",
+      "delay": 0,
+      "tier": "mid",
+      "weight": 0.55
+    },
+    {
+      "time": "16:25",
+      "from": "Бургас",
+      "train": "ЕВ 302",
+      "delay": 18,
+      "tier": "far",
+      "weight": 1.0
+    },
+    {
+      "time": "16:34",
+      "from": "Искър",
+      "train": "КПВ 10270",
+      "delay": 1,
+      "tier": "near",
+      "weight": 0.35
+    },
+    {
+      "time": "17:02",
+      "from": "Бургас",
+      "train": "БВ 2632",
+      "delay": 19,
+      "tier": "far",
+      "weight": 1.0
+    },
+    {
+      "time": "17:14",
+      "from": "Благоевград",
+      "train": "ПВ 50112",
+      "delay": 0,
+      "tier": "far",
+      "weight": 1.0
+    },
+    {
+      "time": "17:30",
+      "from": "Видин",
+      "train": "БВ 7623",
+      "delay": 0,
+      "tier": "far",
+      "weight": 1.0
+    },
+    {
+      "time": "17:45",
+      "from": "Драгоман",
+      "train": "КПВ 10209",
+      "delay": 0,
+      "tier": "mid",
+      "weight": 0.5
+    },
+    {
+      "time": "17:47",
+      "from": "Искър",
+      "train": "КПВ 10272",
       "delay": 0,
       "tier": "near",
       "weight": 0.35
+    },
+    {
+      "time": "18:15",
+      "from": "Петрич",
+      "train": "БВ 5614",
+      "delay": 0,
+      "tier": "far",
+      "weight": 1.0
+    },
+    {
+      "time": "18:25",
+      "from": "София Север",
+      "train": "КПВ 20242",
+      "delay": 0,
+      "tier": "mid",
+      "weight": 0.5
     }
   ]
 }
